@@ -1,0 +1,16 @@
+{
+  "name":"Gambit · Satranç Akademisi",
+  "short_name":"Gambit",
+  "description":"Kişisel satranç antrenörün",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#101114",
+  "theme_color":"#101114",
+  "lang":"tr",
+  "icons":[
+    {"src":"./icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"./icon-512.png","type":"image/png","sizes":"512x512"},
+    {"src":"./icon-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}

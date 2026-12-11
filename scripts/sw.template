@@ -1,0 +1,21 @@
+const scope=self.registration.scope
+const prefix='gambit:'+scope+':'
+const version=prefix+'__VERSION__'
+const files=__FILES__.map(path=>new URL(path,scope).href)
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(version).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload'})))))
+})
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key)
+    await self.clients.claim()
+  })())
+})
+self.addEventListener('fetch',event=>{
+  if(event.request.method!=='GET'||!event.request.url.startsWith(scope))return
+  const url=new URL(event.request.url)
+  url.search=''
+  url.hash=''
+  if(url.href===scope)url.pathname+='index.html'
+  if(files.includes(url.href))event.respondWith(caches.open(version).then(async cache=>(await cache.match(url.href))||fetch(event.request)))
+})
